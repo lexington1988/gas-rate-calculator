@@ -153,40 +153,11 @@ button:hover {
   background: white;
   border: 1px solid #ccc;
   border-radius: 4px;
-  max-height: 200px;        /* Increased height for better mobile space */
-  overflow-y: auto;         /* Enables vertical scrolling */
+  max-height: 150px;
+  overflow-y: auto;
   position: relative;
-  z-index: 1000;
-  width: 100%;
-  -webkit-overflow-scrolling: touch;  /* ✅ Smooth scrolling on iOS */
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* Optional: subtle shadow */
+  z-index: 100;
 }
-
-/* 🖱️ Make individual items easy to tap */
-.suggestions div {
-  padding: 10px;
-  border-bottom: 1px solid #eee;
-  font-size: 1rem;
-  cursor: pointer;
-  background: white;
-}
-.gc-highlight {
-  color: #6a0dad;
-  font-weight: bold;
-}
-
-.dark-mode .gc-highlight {
-  color: #d6b3ff;
-}
-
-.suggestions div:hover {
-  background-color: #f9f9f9;
-}
-
-.suggestions div:last-child {
-  border-bottom: none;
-}
-
 /* ✅ Fix: Hide checkboxes but keep them functional */
 .toggle-wrapper input[type="checkbox"] {
   position: absolute;
@@ -273,36 +244,4 @@ button:hover {
 
 .tag.no {
   background-color: gray;
-}
-.container {
-  position: relative; /* Needed to anchor toast inside */
-}
-
-.toast {
-  display: none;
-  background-color: #333;
-  color: #fff;
-  text-align: center;
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin: 10px 0;
-  font-size: 15px;
-  line-height: 1.4;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-  max-width: 100%;
-}
-
-.toast.show {
-  display: block;
-}
-
-.dark-mode .toast {
-  background-color: #555;
-  color: #fff;
-}
-@media (max-height: 700px) and (pointer: coarse) {
-  .suggestions {
-    touch-action: pan-y;
-    overscroll-behavior: contain;
-  }
 }
