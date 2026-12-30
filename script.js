@@ -600,6 +600,20 @@ const minPressure = boiler['Min (Burner Pressure Mb)'] || '';
 
   const strip = stripRaw === 'yes' ? 'yes' : stripRaw || 'no';
 
+let serviceProcedure = '';
+
+try {
+  const url = new URL(boiler['Service Procedure']?.trim());
+
+  if (['https:', 'http:'].includes(url.protocol)) {
+    serviceProcedure = url.href
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;');
+  }
+} catch {
+  // No valid service procedure link available
+}
+
   let toleranceMessage = '';
   let netClass = '';
 
@@ -708,9 +722,27 @@ ${isAdmin
 
 
 
-  ${isAdmin 
-    ? field('Strip Service Required', 'Strip Service Required', strip)
-    : `<div><div class="label">Strip Service Required</div><div class="value"><span class="tag ${strip === 'yes' ? 'yes' : 'no'}">${strip.charAt(0).toUpperCase() + strip.slice(1)}</span></div></div>`}
+  ${isAdmin
+  ? field('Strip Service Required', 'Strip Service Required', strip)
+  : `
+    ${serviceProcedure
+      ? `<a href="${serviceProcedure}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="service-procedure-link">`
+      : '<div>'}
+
+      <div class="label">Strip Service Required</div>
+
+      <div class="value">
+        <span class="tag ${strip === 'yes' ? 'yes' : 'no'}">
+          ${strip.charAt(0).toUpperCase() + strip.slice(1)}
+        </span>
+        ${serviceProcedure ? ' ↗' : ''}
+      </div>
+
+    ${serviceProcedure ? '</a>' : '</div>'}
+  `}
 
 
 
